@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Row, Col, Statistic, Table, Tag, Skeleton, Empty } from 'antd';
+import { Card, Row, Col, Statistic, Table, Skeleton, Empty } from 'antd';
 import {
   ShopOutlined,
   EyeOutlined,
   StarOutlined,
-  ShoppingCartOutlined,
   RiseOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Column } from '@ant-design/plots';
 import axiosClient from '../../api/axiosClient';
 
 export default function MyDashboardPage() {
