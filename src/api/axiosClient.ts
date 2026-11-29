@@ -56,7 +56,7 @@ axiosClient.interceptors.response.use(
         const refreshToken = Cookies.get('admin_refresh_token');
         if (!refreshToken) throw new Error('No refresh token available');
 
-        const res = await axios.post('/api/admin-auth/refresh', { refresh_token: refreshToken });
+        const res = await axios.post(`${API_BASE_URL}/api/admin-auth/refresh`, { refresh_token: refreshToken });
         const data = res.data;
 
         if (data.success && data.access_token) {
