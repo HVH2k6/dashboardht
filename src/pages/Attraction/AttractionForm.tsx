@@ -124,7 +124,7 @@ export default function AttractionForm({ initialValues, onFinish, isEdit = false
         for (const code of Object.keys(values.translations)) {
           const t = values.translations[code];
           if (t && (t.name || t.address_detail)) {
-            const generatedSlug = t.name ? (t.slug || generateSlug(t.name)) : '';
+            const generatedSlug = t.name ? (t.slug || generateSlug(t.name, code)) : '';
             translationsArray.push({
               language_code: code,
               name: t.name || '',

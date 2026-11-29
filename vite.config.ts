@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://hatinhtravel.net',
+        target: 'http://localhost:3000',
         changeOrigin: true,
       },
       '/upload-api': {

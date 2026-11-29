@@ -1,8 +1,10 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+
 const axiosClient = axios.create({
-  baseURL: '/api',
+  baseURL: `${API_BASE_URL}/api`,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -59,24 +61,24 @@ axiosClient.interceptors.response.use(
 
         if (data.success && data.access_token) {
           const expires = new Date(Date.now() + 55 * 60 * 1000); // Tăng lên 55 phút
-          const cookieOptions: Cookies.CookieAttributes = { 
-            expires, 
-            secure: window.location.protocol === 'https:', 
-            sameSite: 'strict' 
+          const cookieOptions: Cookies.CookieAttributes = {
+            expires,
+            secure: window.location.protocol === 'https:',
+            sameSite: 'strict'
           };
           Cookies.set('admin_access_token', data.access_token, cookieOptions);
 
           if (data.refresh_token) {
-            Cookies.set('admin_refresh_token', data.refresh_token, { 
-              expires: 30, 
-              secure: window.location.protocol === 'https:', 
-              sameSite: 'strict' 
+            Cookies.set('admin_refresh_token', data.refresh_token, {
+              expires: 30,
+              secure: window.location.protocol === 'https:',
+              sameSite: 'strict'
             });
           }
-          
+
           isRefreshing = false;
           onRefreshed(data.access_token);
-          
+
           originalRequest.headers.Authorization = `Bearer ${data.access_token}`;
           return axiosClient(originalRequest);
         }

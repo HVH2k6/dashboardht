@@ -88,7 +88,7 @@ export default function CategoryForm({ initialValues, onFinish, isEdit = false }
           const t = values.translations[code];
           if (t && t.name) {
             // Dùng slugify tối ưu cho tiếng Việt và các ký tự non-latin
-            const generatedSlug = t.slug || generateSlug(t.name);
+            const generatedSlug = t.slug || generateSlug(t.name, code);
             translationsArray.push({
               language_code: code,
               name: t.name,

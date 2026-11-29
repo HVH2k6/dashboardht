@@ -17,6 +17,15 @@ import {
   GiftOutlined,
   HeartOutlined,
   FileTextOutlined,
+  CalendarOutlined,
+  CompassOutlined,
+  AlertOutlined,
+  FlagOutlined,
+  IdcardOutlined,
+  CustomerServiceOutlined,
+  SolutionOutlined,
+  StarOutlined,
+  TeamOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../providers/AuthProvider';
 import NotPermissionPage from '../pages/NotPermissionPage';
@@ -84,6 +93,7 @@ export default function AdminLayout() {
         <Menu
           mode="inline"
           selectedKeys={[location.pathname]}
+          defaultOpenKeys={location.pathname.startsWith('/community') ? ['community-group'] : []}
           onClick={({ key }) => navigate(key)}
           items={[
             {
@@ -114,7 +124,38 @@ export default function AdminLayout() {
             user?.role?.name === 'Admin' ? {
               key: '/seller-applications',
               icon: <FolderOpenOutlined />,
-              label: 'Đơn đăng ký cửa hàng',
+              label: 'Đơn đăng ký đối tác',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/services',
+              icon: <CustomerServiceOutlined />,
+              label: 'Cơ sở Dịch vụ (B4)',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/guides',
+              icon: <IdcardOutlined />,
+              label: 'Hướng dẫn viên (B5)',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/bookings',
+              icon: <SolutionOutlined />,
+              label: 'Lịch hẹn & Đặt chỗ',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: 'community-group',
+              icon: <TeamOutlined />,
+              label: 'Cộng đồng',
+              children: [
+                { key: '/community', label: 'Kiểm duyệt' },
+                { key: '/community/users', label: 'Thành viên' },
+                { key: '/community/rewards', label: 'Huy hiệu & voucher' },
+                { key: '/community/settings', label: 'Từ khoá & QR check-in' },
+              ],
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/partner-reviews',
+              icon: <StarOutlined />,
+              label: 'Đánh giá HDV & Dịch vụ',
             } : null,
             user?.role?.name === 'Admin' ? {
               key: '/admin/shops',
@@ -147,6 +188,16 @@ export default function AdminLayout() {
               label: 'Điểm du lịch',
             } : null,
             user?.role?.name === 'Admin' ? {
+              key: '/events',
+              icon: <CalendarOutlined />,
+              label: 'Lễ hội truyền thống',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/exhibits',
+              icon: <CompassOutlined />,
+              label: 'Không gian & Hiện vật',
+            } : null,
+            user?.role?.name === 'Admin' ? {
               key: '/units',
               icon: <AppstoreOutlined />,
               label: 'Đơn vị tính',
@@ -165,6 +216,16 @@ export default function AdminLayout() {
               key: '/reviews',
               icon: <MessageOutlined />,
               label: 'Quản lý đánh giá',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/reports',
+              icon: <FlagOutlined />,
+              label: 'Báo cáo vi phạm',
+            } : null,
+            user?.role?.name === 'Admin' ? {
+              key: '/alerts',
+              icon: <AlertOutlined />,
+              label: 'Cảnh báo toàn trang',
             } : null,
             user?.role?.name === 'Admin' ? {
               key: '/blogs',

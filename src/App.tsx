@@ -32,6 +32,21 @@ import UserPage from './pages/User'
 import BlogPage from './pages/Blog'
 import AdminShopPage from './pages/AdminShop'
 import AdminProductPage from './pages/AdminProduct'
+import EventList from './pages/Event'
+import EventCreatePage from './pages/Event/CreatePage'
+import EventEditPage from './pages/Event/EditPage'
+import ExhibitList from './pages/Exhibit'
+import ExhibitItemPage from './pages/Exhibit/ItemPage'
+import AlertList from './pages/Alert'
+import ReportList from './pages/Report'
+import ServiceProviderList from './pages/Service'
+import GuideList from './pages/Guide'
+import BookingManagementPage from './pages/Booking'
+import PartnerReviewPage from './pages/PartnerReview'
+import CommunityModerationPage from './pages/Community/Moderation'
+import CommunityUsersPage from './pages/Community/Users'
+import CommunityRewardsPage from './pages/Community/Rewards'
+import CommunitySettingsPage from './pages/Community/Settings'
 
 import './App.css'
 
@@ -69,6 +84,15 @@ function App() {
         <Route path="/attractions/create" element={<AttractionCreatePage />} />
         <Route path="/attractions/edit/:id" element={<AttractionEditPage />} />
 
+        {/* Phase 5: Lễ hội */}
+        <Route path="/events" element={<EventList />} />
+        <Route path="/events/create" element={<EventCreatePage />} />
+        <Route path="/events/edit/:id" element={<EventEditPage />} />
+
+        {/* Phase 5: Không gian trưng bày & Hiện vật (Vbee TTS) */}
+        <Route path="/exhibits" element={<ExhibitList />} />
+        <Route path="/exhibits/:spaceId/items" element={<ExhibitItemPage />} />
+
         {/* Units */}
         <Route path="/units" element={<UnitList />} />
         <Route path="/units/create" element={<UnitCreatePage />} />
@@ -85,6 +109,24 @@ function App() {
 
         {/* Reviews */}
         <Route path="/reviews" element={<AdminReviewPage />} />
+
+        {/* Phase 3: Báo cáo vi phạm */}
+        <Route path="/reports" element={<ReportList />} />
+
+        {/* Phase 3: Cảnh báo toàn trang */}
+        <Route path="/alerts" element={<AlertList />} />
+
+        {/* Phase 7: Dịch vụ, Hướng dẫn viên & Đặt chỗ */}
+        <Route path="/services" element={<ServiceProviderList />} />
+        <Route path="/guides" element={<GuideList />} />
+        <Route path="/bookings" element={<BookingManagementPage />} />
+        <Route path="/partner-reviews" element={<PartnerReviewPage />} />
+
+        {/* Phase 9: Cộng đồng */}
+        <Route path="/community" element={<CommunityModerationPage />} />
+        <Route path="/community/users" element={<CommunityUsersPage />} />
+        <Route path="/community/rewards" element={<CommunityRewardsPage />} />
+        <Route path="/community/settings" element={<CommunitySettingsPage />} />
 
         {/* Blogs */}
         <Route path="/blogs" element={<BlogPage />} />
