@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import AdminLayout from './layouts/AdminLayout'
 import DashboardOverview from './pages/Dashboard'
+import MyDashboardPage from './pages/MyDashboard'
 import Login from './pages/LoginPage'
 import LanguageList from './pages/Language'
 import LanguageCreatePage from './pages/Language/CreatePage'
@@ -56,6 +57,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route element={<AdminLayout />}>
         <Route path="/" element={<DashboardOverview />} />
+        <Route path="/my-dashboard" element={<MyDashboardPage />} />
         <Route path="/users" element={<UserPage />} />
         <Route path="/seller-applications" element={<SellerApplicationList />} />
 

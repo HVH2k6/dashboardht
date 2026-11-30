@@ -1,16 +1,26 @@
-import React from 'react';
-import { Typography } from 'antd';
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Spin } from 'antd';
 import { useAuth } from '../../providers/AuthProvider';
-
-const { Title } = Typography;
 
 export default function DashboardOverview() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user?.role?.name === 'Seller') {
+      navigate('/my-dashboard', { replace: true });
+    }
+  }, [user, navigate]);
+
+  if (user?.role?.name === 'Seller') {
+    return <div style={{ display: 'flex', justifyContent: 'center', padding: 48 }}><Spin /></div>;
+  }
 
   return (
     <div>
-      <Title level={2}>Chào mừng trở lại, {user?.fullName || user?.email}!</Title>
-      <p>Đây là trang quản trị dành cho {user?.role?.name || 'bạn'}.</p>
+      <h2 style={{ marginBottom: 4 }}>Chào mừng trở lại 👋</h2>
+      <p style={{ color: '#888' }}>Hệ thống quản trị Hà Tĩnh Travel — {user?.role?.name}</p>
     </div>
   );
 }
