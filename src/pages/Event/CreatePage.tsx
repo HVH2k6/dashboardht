@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import axiosClient from '../../api/axiosClient';
 import { generateSlug, isNonLatin } from '../../utils/slugify';
 import InputImageUpload from '../../components/InputImageUpload';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -214,7 +215,7 @@ export default function EventCreatePage() {
                       </Form.Item>
 
                       <Form.Item name={`content_${lang.code}`} label={`Nội dung chi tiết (${lang.name})`}>
-                        <TextArea rows={6} placeholder="Lịch sử hình thành, nghi lễ chính, phần hội..." />
+                        <TinyMCEEditor placeholder="Lịch sử hình thành, nghi lễ chính, phần hội..." height={400} />
                       </Form.Item>
                     </div>
                   ),

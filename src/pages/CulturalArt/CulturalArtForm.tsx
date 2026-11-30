@@ -5,6 +5,7 @@ import type { UploadFile, UploadProps } from 'antd/es/upload/interface';
 import axios from 'axios';
 import axiosClient from '../../api/axiosClient';
 import { generateSlug } from '../../utils/slugify';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -212,7 +213,7 @@ export default function CulturalArtForm({ initialValues, onFinish, isEdit = fals
         </Form.Item>
 
         <Form.Item label="Mô tả chi tiết" name={['translations', lang.code, 'description']}>
-          <TextArea rows={6} placeholder="Mô tả về văn hóa, nghệ thuật này..." />
+          <TinyMCEEditor placeholder="Mô tả về văn hóa, nghệ thuật này..." height={400} />
         </Form.Item>
 
         <Form.Item label="Địa chỉ chi tiết" name={['translations', lang.code, 'address_detail']}>

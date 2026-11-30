@@ -32,6 +32,7 @@ import { useAuth } from '../../providers/AuthProvider';
 import NotPermissionPage from '../NotPermissionPage';
 import { generateSlug, isNonLatin } from '../../utils/slugify';
 import InputImageUpload from '../../components/InputImageUpload';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -356,7 +357,7 @@ export default function ExhibitList() {
                     </Form.Item>
 
                     <Form.Item name={`description_${lang.code}`} label={`Mô tả không gian (${lang.name})`}>
-                      <TextArea rows={3} placeholder={`Giới thiệu khái quát về phòng trưng bày (${lang.name})...`} />
+                      <TinyMCEEditor placeholder={`Giới thiệu khái quát về phòng trưng bày (${lang.name})...`} height={300} />
                     </Form.Item>
                   </div>
                 ),

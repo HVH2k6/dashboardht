@@ -6,6 +6,7 @@ import type { UploadFile, UploadProps } from 'antd/es/upload/interface';
 import axiosClient from '../../api/axiosClient';
 import { generateSlug } from '../../utils/slugify';
 import dayjs from 'dayjs';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -251,7 +252,7 @@ export default function AttractionForm({ initialValues, onFinish, isEdit = false
           name={['translations', lang.code, 'description']}
           label={`Mô tả chi tiết (${lang.name})`}
         >
-          <TextArea rows={4} placeholder="Nhập mô tả..." />
+          <TinyMCEEditor placeholder="Nhập mô tả..." height={400} />
         </Form.Item>
       </div>
     )

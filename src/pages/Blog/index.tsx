@@ -4,6 +4,7 @@ import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import type { UploadFile, UploadProps } from 'antd/es/upload/interface';
 import axiosClient from '../../api/axiosClient';
 import axios from 'axios';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 export default function BlogPage() {
   const [blogs, setBlogs] = useState<any[]>([]);
@@ -284,7 +285,7 @@ export default function BlogPage() {
             label="Nội dung"
             rules={[{ required: true, message: 'Vui lòng nhập nội dung' }]}
           >
-            <Input.TextArea rows={12} placeholder="Nhập nội dung bài viết..." />
+            <TinyMCEEditor placeholder="Nhập nội dung bài viết..." height={500} />
           </Form.Item>
 
           <Form.Item

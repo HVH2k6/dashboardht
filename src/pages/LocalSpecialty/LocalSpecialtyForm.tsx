@@ -5,6 +5,7 @@ import type { UploadFile, UploadProps } from 'antd/es/upload/interface';
 import axios from 'axios';
 import axiosClient from '../../api/axiosClient';
 import { generateSlug } from '../../utils/slugify';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -221,7 +222,7 @@ export default function LocalSpecialtyForm({ initialValues, onFinish, isEdit = f
         </Form.Item>
 
         <Form.Item label="Mô tả chi tiết" name={['translations', lang.code, 'description']}>
-          <TextArea rows={6} placeholder="Mô tả chi tiết về đặc sản..." />
+          <TinyMCEEditor placeholder="Mô tả chi tiết về đặc sản..." height={400} />
         </Form.Item>
 
         <Form.Item label="Địa chỉ chi tiết (Thôn/Xóm/Số nhà)" name={['translations', lang.code, 'address_detail']}>

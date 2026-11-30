@@ -21,6 +21,7 @@ import dayjs from 'dayjs';
 import axiosClient from '../../api/axiosClient';
 import { generateSlug, isNonLatin } from '../../utils/slugify';
 import InputImageUpload from '../../components/InputImageUpload';
+import TinyMCEEditor from '../../components/TinyMCEEditor';
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -237,7 +238,7 @@ export default function EventEditPage() {
                       </Form.Item>
 
                       <Form.Item name={`content_${lang.code}`} label={`Nội dung chi tiết (${lang.name})`}>
-                        <TextArea rows={6} placeholder="Nội dung chi tiết..." />
+                        <TinyMCEEditor placeholder="Nội dung chi tiết..." height={400} />
                       </Form.Item>
                     </div>
                   ),
