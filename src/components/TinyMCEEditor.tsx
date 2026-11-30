@@ -21,7 +21,7 @@ export default function TinyMCEEditor({
 
   return (
     <Editor
-      apiKey="no-api-key" // Dùng bản mở, không cần API key
+      apiKey="uonw6dqhoo0turcja9e0jvh7m5htm4tvel0fy9uzbp2z9y86" // Dùng bản mở, không cần API key
       onInit={(evt, editor) => editorRef.current = editor}
       value={value}
       disabled={disabled}
