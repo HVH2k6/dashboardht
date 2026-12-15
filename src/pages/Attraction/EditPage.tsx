@@ -14,12 +14,10 @@ export default function AttractionEditPage() {
   const { user } = useAuth();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-
-  if (user?.role?.name !== 'Admin') {
-    return <NotPermissionPage />;
-  }
+  const isAdmin = user?.role?.name === 'Admin';
 
   useEffect(() => {
+    if (!isAdmin) return;
     const fetchData = async () => {
       try {
         const response: any = await axiosClient.get(`/attractions/${id}`);
@@ -40,7 +38,7 @@ export default function AttractionEditPage() {
     if (id) {
       fetchData();
     }
-  }, [id, navigate]);
+  }, [id, navigate, isAdmin]);
 
   const handleFinish = async (values: any) => {
     try {
@@ -55,6 +53,10 @@ export default function AttractionEditPage() {
       message.error(error.message || 'Lỗi kết nối máy chủ');
     }
   };
+
+  if (!isAdmin) {
+    return <NotPermissionPage />;
+  }
 
   return (
     <div>

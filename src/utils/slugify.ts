@@ -1,16 +1,13 @@
 import slugify from 'slugify';
 
 /**
- * Kiểm tra xem chuỗi hoặc mã ngôn ngữ có phải là phi Latin (Hàn, Nhật, Trung, Nga, Thái, Ả Rập...) hay không.
+ * Chuỗi có chứa chữ cái thuộc hệ chữ viết khác Latin (Hàn, Nhật, Trung, Nga, Thái...) hay không.
+ * Chỉ xét CHỮ CÁI: dấu câu Unicode (– “ ” …), số, khoảng trắng không làm chuỗi thành "phi Latin".
+ * `langCode` không quyết định: bản dịch ja/ko chưa dịch vẫn chứa tên tiếng Việt → slug phải là ASCII.
  */
-export const isNonLatin = (text: string, langCode?: string): boolean => {
-  if (langCode) {
-    const nonLatinLangs = ['ko', 'ja', 'zh', 'ru', 'th', 'ar', 'hi', 'km', 'my', 'lo'];
-    if (nonLatinLangs.includes(langCode.toLowerCase())) return true;
-  }
-  // Kiểm tra nếu có ký tự nằm ngoài bảng ký tự Latin (kể cả tiếng Việt có dấu)
-  return /[^\u0000-ɏẠ-ỹ\s\d\-_.,!?:;'"()\[\]{}]/u.test(text);
-};
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const isNonLatin = (text: string, _langCode?: string): boolean =>
+  /(?!\p{Script=Latin})\p{L}/u.test(text);
 
 /**
  * Giải mã chuỗi đã bị percent-encode (kể cả encode nhiều lần: %25EB → %EB → 리).
