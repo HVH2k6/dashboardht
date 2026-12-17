@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Table, Button, Card, Space, message, Modal, Tag, Input, Form, Select, Switch } from 'antd';
+import { useState, useEffect, useRef } from 'react';
+import { Table, Button, Card, Space, message, Modal, Tag, Input, Form, Select, Switch, Segmented } from 'antd';
 import { EditOutlined, LockOutlined, PlusOutlined, UnlockOutlined } from '@ant-design/icons';
 import axiosClient from '../../api/axiosClient';
 
@@ -14,10 +14,25 @@ export default function UserPage() {
   const [editingUser, setEditingUser] = useState<any>(null);
   const [form] = Form.useForm();
 
-  const fetchUsers = async (page = 1, pageSize = 10) => {
+  // Bộ lọc tìm kiếm; giữ trong ref để mọi lần tải lại (đổi trang, sau khi sửa) dùng đúng bộ lọc hiện tại
+  const [search, setSearch] = useState('');
+  const [roleFilter, setRoleFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const filters = useRef({ q: '', roleId: 'all', status: 'all' });
+
+  const fetchUsers = async (page = 1, pageSize = pagination.pageSize) => {
     try {
       setLoading(true);
-      const res: any = await axiosClient.get(`/admin/users?page=${page}&limit=${pageSize}`);
+      const { q, roleId, status } = filters.current;
+      const res: any = await axiosClient.get('/admin/users', {
+        params: {
+          page,
+          limit: pageSize,
+          q: q || undefined,
+          roleId: roleId !== 'all' ? roleId : undefined,
+          status: status !== 'all' ? status : undefined,
+        },
+      });
       if (res?.success) {
         setUsers(res.data);
         setPagination({
@@ -49,6 +64,21 @@ export default function UserPage() {
     fetchUsers();
     fetchRoles();
   }, []);
+
+  const applyFilters = (next: Partial<typeof filters.current>) => {
+    filters.current = { ...filters.current, ...next };
+    fetchUsers(1);
+  };
+
+  const resetFilters = () => {
+    setSearch('');
+    setRoleFilter('all');
+    setStatusFilter('all');
+    filters.current = { q: '', roleId: 'all', status: 'all' };
+    fetchUsers(1);
+  };
+
+  const hasFilter = !!search || roleFilter !== 'all' || statusFilter !== 'all';
 
   const handleTableChange = (newPagination: any) => {
     fetchUsers(newPagination.current, newPagination.pageSize);
@@ -190,11 +220,56 @@ export default function UserPage() {
       </div>
 
       <Card>
+        <Space wrap style={{ marginBottom: 16 }}>
+          <Input.Search
+            placeholder="Tìm theo tên, email, SĐT hoặc ID..."
+            allowClear
+            enterButton
+            style={{ width: 340 }}
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              // Bấm nút xoá (x) → bỏ lọc ngay
+              if (!e.target.value && filters.current.q) applyFilters({ q: '' });
+            }}
+            onSearch={(v) => applyFilters({ q: v.trim() })}
+          />
+          <Select
+            value={roleFilter}
+            style={{ width: 180 }}
+            onChange={(v) => {
+              setRoleFilter(v);
+              applyFilters({ roleId: v });
+            }}
+            options={[
+              { value: 'all', label: 'Tất cả vai trò' },
+              ...roles.map((r: { id: string; name: string }) => ({ value: r.id, label: r.name })),
+              { value: 'none', label: 'Chưa có vai trò' },
+            ]}
+          />
+          <Segmented
+            value={statusFilter}
+            onChange={(v) => {
+              setStatusFilter(v as string);
+              applyFilters({ status: v as string });
+            }}
+            options={[
+              { value: 'all', label: 'Tất cả' },
+              { value: 'active', label: 'Đang hoạt động' },
+              { value: 'locked', label: 'Đã khoá' },
+            ]}
+          />
+          {hasFilter && (
+            <Button type="link" onClick={resetFilters}>
+              Xoá bộ lọc
+            </Button>
+          )}
+        </Space>
         <Table
           dataSource={users}
           columns={columns}
           rowKey="id"
-          pagination={pagination}
+          pagination={{ ...pagination, showSizeChanger: true, showTotal: (t: number) => `${t} người dùng` }}
           loading={loading}
           onChange={handleTableChange}
         />
