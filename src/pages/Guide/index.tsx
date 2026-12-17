@@ -24,6 +24,7 @@ import {
 import type { ColumnsType } from 'antd/es/table';
 import {
   CalendarOutlined,
+  EditOutlined,
   ExportOutlined,
   EyeOutlined,
   ReloadOutlined,
@@ -34,6 +35,7 @@ import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../providers/AuthProvider';
 import NotPermissionPage from '../NotPermissionPage';
 import { BookingStatusTag } from '../../components/Phase7Tags';
+import GuideEditModal, { type GuideProfileValues } from './GuideEditModal';
 import {
   GUIDE_SESSIONS,
   LANGUAGE_NAMES,
@@ -52,6 +54,8 @@ interface GuideRow {
   slug: string;
   full_name: string;
   avatar_url?: string | null;
+  profile_avatar_url?: string | null;
+  account_avatar_url?: string | null;
   phone: string;
   email?: string | null;
   card_number?: string | null;
@@ -101,6 +105,7 @@ export default function GuideList() {
   const [detail, setDetail] = useState<GuideDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
+  const [editing, setEditing] = useState<GuideRow | null>(null);
   const [hideTarget, setHideTarget] = useState<GuideRow | null>(null);
   const [hideReason, setHideReason] = useState('');
 
@@ -161,6 +166,25 @@ export default function GuideList() {
     } finally {
       setSavingId(null);
     }
+  };
+
+  // Cập nhật bảng và ngăn chi tiết sau khi sửa hồ sơ, không cần tải lại
+  const applyProfile = (id: string, v: GuideProfileValues) => {
+    const apply = (r: GuideRow): GuideRow =>
+      r.id !== id
+        ? r
+        : {
+            ...r,
+            ...v,
+            email: v.email || null,
+            card_number: v.card_number || null,
+            card_type: v.card_type || null,
+            bio: v.bio || null,
+            profile_avatar_url: v.avatar_url || null,
+            avatar_url: v.avatar_url || r.account_avatar_url || null,
+          };
+    setRows((list) => list.map(apply));
+    setSelected((s) => (s ? apply(s) : s));
   };
 
   const toggleActive = (record: GuideRow) => {
@@ -265,9 +289,13 @@ export default function GuideList() {
     {
       title: '',
       key: 'action',
-      width: 90,
+      width: 130,
+      fixed: 'right',
       render: (_, r) => (
         <Space size={0}>
+          <Tooltip title="Sửa hồ sơ & ảnh">
+            <Button type="text" icon={<EditOutlined />} onClick={() => setEditing(r)} />
+          </Tooltip>
           <Tooltip title="Hồ sơ & lịch">
             <Button type="text" icon={<EyeOutlined />} onClick={() => openDetail(r)} />
           </Tooltip>
@@ -348,9 +376,14 @@ export default function GuideList() {
         width={680}
         extra={
           selected && (
-            <Button icon={<ExportOutlined />} href={`${SITE_URL}/vi/guides/${selected.slug}`} target="_blank">
-              Xem trên website
-            </Button>
+            <Space>
+              <Button type="primary" icon={<EditOutlined />} onClick={() => setEditing(selected)}>
+                Sửa hồ sơ
+              </Button>
+              <Button icon={<ExportOutlined />} href={`${SITE_URL}/vi/guides/${selected.slug}`} target="_blank">
+                Xem trên website
+              </Button>
+            </Space>
           )
         }
       >
@@ -465,6 +498,8 @@ export default function GuideList() {
           </Space>
         )}
       </Drawer>
+
+      <GuideEditModal guide={editing} onClose={() => setEditing(null)} onSaved={applyProfile} />
 
       <Modal
         title={`Ẩn hồ sơ "${hideTarget?.full_name}"?`}
